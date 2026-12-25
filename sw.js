@@ -1,5 +1,5 @@
 /* ABYSSAL GRIMOIRE — offline cache */
-const CACHE = 'abyssal-grimoire-v3-r2';
+const CACHE = 'abyssal-grimoire-v3-r3';
 const CORE = ['./', './index.html', './manifest.json', './apple-touch-icon.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
 self.addEventListener('install', (e) => {
