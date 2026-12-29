@@ -1,0 +1,25 @@
+{
+  "name": "MEDICAL ARCHIVE",
+  "short_name": "Medical",
+  "description": "질병 백과와 연구 노트",
+  "lang": "ko",
+  "id": "/medical-archive/",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#F8FAFC",
+  "theme_color": "#F6F8F7",
+  "categories": ["medical", "education", "productivity"],
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "질병 백과", "url": "./index.html#/disease" },
+    { "name": "학습 카드", "url": "./index.html#/study" },
+    { "name": "새 연구 노트", "url": "./index.html#/write/paper" }
+  ]
+}
