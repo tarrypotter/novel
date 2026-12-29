@@ -105,3 +105,4 @@ body.dark :is(.tm .late,.w,.pt em,.tm .p-urgent){color:#ff9c86}
 @media(max-width:359px){.kps{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}.seg span,.seg button{padding:0 4px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){#view.in,.modal .dialog,.tbar span{animation:none!important}}
 @media print{.side,.bottom,.fab,.top,.vw,.wh,.tbar,.toast,.actions{display:none!important}}
+.toast{width:max-content;transform:translateX(-50%)}.toast:not(.show){visibility:hidden}.qp:empty{display:none}.kp.w strong{color:#b8442f}body.dark .kp.w strong{color:#ff9c86}.kp.w{font-weight:inherit}.kp.w strong{font-weight:800}.lg{scrollbar-width:none}.lg::-webkit-scrollbar{display:none}.swp strong{white-space:nowrap}
