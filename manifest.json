@@ -11,7 +11,7 @@
     "standalone",
     "minimal-ui"
   ],
-  "orientation": "portrait",
+  "orientation": "any",
   "background_color": "#0D0C0B",
   "theme_color": "#0D0C0B",
   "categories": [
@@ -37,6 +37,16 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "내 서재",
+      "url": "./index.html#/library"
+    },
+    {
+      "name": "새 작품 쓰기",
+      "url": "./index.html#/studio"
     }
   ]
 }
