@@ -900,7 +900,10 @@ body[data-chrome="off"] .r-bottom{transform:translateY(112%);opacity:0}
 .s-more{min-height:44px;padding:0 20px;font-size:13px;font-weight:700;color:var(--blood)}
 .s-grp .s-more{padding-left:72px}
 #findBody{max-height:60dvh;overflow:auto;overscroll-behavior:contain;min-height:88px}
-.sheet .searchbox{background:var(--paper)}
+.sheet .searchbox{background:var(--paper);min-width:0}
+.sheet-h .icobtn{flex:0 0 44px}
+.searchbox input{height:42px}
+@media (max-width:999px){.sheet input,.sheet select{font-size:16px}}
 
 /* 서재 · 문장 */
 .qtool{display:flex;flex-direction:column;gap:9px;padding:4px 20px 14px}
@@ -973,7 +976,7 @@ html[data-theme="dark"] .cal b.l4{background:var(--blood-2)}
 .r-p.is-tts{background:color-mix(in srgb,var(--gold) 17%,transparent);box-shadow:0 0 0 6px color-mix(in srgb,var(--gold) 17%,transparent);border-radius:4px}
 .r-sel{max-width:calc(100vw - 16px)}
 .r-sel .act{padding:3px 7px;min-width:42px;min-height:42px;justify-content:center}
-.r-sel .sw{width:34px;height:34px;border-width:4px;border-color:var(--r-panel);box-shadow:none}
+.r-sel .sw{width:36px;height:36px;border-width:4px;border-color:var(--r-panel);box-shadow:none}
 .r-sel .sw.is-on{border-color:var(--r-ink)}
 .r-sel .sep{margin:0 2px}
 
@@ -2637,7 +2640,7 @@ function moved(){ clearTimeout(R.scrollT); updateProgressUI(); R.scrollT=setTime
 /* 지금 보이는 첫 문단과 그 안에서의 자리 */
 function anchor(){
   var ps=$$('.r-p',$('#rBody')), i, r;
-  if(pageMode()){
+  if($('#reader').getAttribute('data-flow')==='page'){
     var x0=$('.r-wrap').getBoundingClientRect().left;
     for(i=0;i<ps.length;i++){ var rs=ps[i].getClientRects();
       for(var k=0;k<rs.length;k++) if(Math.floor((rs[k].left-x0+4)/PG.step)>=PG.i) return {p:+ps[i].getAttribute('data-p'), f:rs.length>1?k/rs.length:0, top:i===0&&PG.i===0}; }

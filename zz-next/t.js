@@ -32,11 +32,11 @@ TESTS.page=async function(){
     while(g++<80){ var P=R.page(), key=a.w.AG.S.reader.ch+':'+P.i; if(seen[key])break; seen[key]=1; pages.push(key);
       var clip=a.q('.r-clip').getBoundingClientRect(); 
       a.qa('.r-p').forEach(function(p){[].forEach.call(p.getClientRects(),function(r){ if(r.left>=clip.left-2&&r.left<clip.right-2&&(r.right>clip.right+3||r.bottom>clip.bottom+3)) bad++; })});
-      if(P.i>=P.n-1&&a.w.AG.S.reader.ch>=4) break; R.turn(1); await wait(60); }
+      if(P.i>=P.n-1&&a.w.AG.S.reader.ch>=4) break; await a.key('ArrowRight',a.d.body,70); }
     a.ok('끝까지 넘김 '+pages.length+'쪽',a.w.AG.S.reader.ch===4&&bad===0,{bad:bad,ch:a.w.AG.S.reader.ch});
     await wait(500); var pr=a.w.AG.S.progress.voice; a.ok('완독 처리',pr&&pr.finished===true,pr&&pr.percent);
     var vis=a.q('.r-end').getBoundingClientRect(); a.ok('끝 화면 보임',vis.left>=0&&vis.right<=a.w.innerWidth&&vis.bottom<=a.w.innerHeight,[vis.left,vis.right,vis.bottom,a.w.innerHeight].map(Math.round));
-    for(var k=0;k<3;k++){R.turn(-1);await wait(60)} var an=R.anchor(); a.w.AG.SET().fs=24; R.reflow(R.applySettings); await wait(120); var bn=R.anchor(); a.ok('글자 키워도 같은 문단',an&&bn&&Math.abs(an.p-bn.p)<=1,[an,bn]);
+    for(var k=0;k<3;k++){await a.key('ArrowLeft',a.d.body,70)} var an=R.anchor(); a.w.AG.SET().fs=24; R.reflow(R.applySettings); await wait(120); var bn=R.anchor(); a.ok('글자 키워도 같은 문단',an&&bn&&Math.abs(an.p-bn.p)<=1,[an,bn]);
     a.w.AG.SET().flow='scroll'; R.reflow(R.applySettings); await wait(150); var cn=R.anchor(); a.ok('스크롤로 바꿔도 같은 문단',cn&&Math.abs(cn.p-bn.p)<=1,[bn,cn]); a.w.AG.SET().fs=18; a.w.AG.saveSettings();
     a.w.location.hash='#/home'; await wait(300); a.i.remove(); await new Promise(async function(r){var q=indexedDB.open('abyssal-grimoire');q.onsuccess=function(){var t=q.result.transaction('progress','readwrite');t.objectStore('progress').delete('voice');t.oncomplete=function(){q.result.close();r()}}});
   }
