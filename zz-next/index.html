@@ -909,6 +909,8 @@ body[data-chrome="off"] .r-bottom{transform:translateY(112%);opacity:0}
 .qtool{display:flex;flex-direction:column;gap:9px;padding:4px 20px 14px}
 .qtool .searchbox{flex:0 0 44px}
 .qtool-r{display:flex;align-items:center;gap:6px}
+.qtool-r .icobtn{flex:0 0 44px}
+.sec-link{min-height:44px;margin:-13px 0}
 .qtool-r .sel{flex:1 1 auto;min-width:0;height:44px;padding-top:0;padding-bottom:0}
 .qsw{flex:0 0 40px;width:40px;height:44px;display:grid;place-items:center}
 .qsw::before{content:'';width:24px;height:24px;border-radius:50%;background:var(--q);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
@@ -992,6 +994,7 @@ html[data-theme="dark"] .cal b.l4{background:var(--blood-2)}
 .reader[data-flow="page"] .r-end{margin-top:22px;padding-top:20px}
 @media (min-width:1000px) and (hover:hover){
   .reader[data-flow="page"] .r-edge{display:grid;place-items:center;position:absolute;top:50%;width:52px;height:88px;margin-top:-44px;border-radius:14px;color:var(--r-sub);z-index:6}
+  .reader[data-flow="page"] .r-top,.reader[data-flow="page"] .r-bottom{width:min(1180px,100%)}
   .r-edge.l{left:14px}.r-edge.r{right:14px}
   .r-edge:hover{background:var(--r-line);color:var(--r-ink)}
   .r-edge:disabled{opacity:.18}

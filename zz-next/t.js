@@ -31,7 +31,7 @@ TESTS.page=async function(){
     var R=a.w.AG.reader, seen={}, pages=[], g=0, bad=0;
     while(g++<80){ var P=R.page(), key=a.w.AG.S.reader.ch+':'+P.i; if(seen[key])break; seen[key]=1; pages.push(key);
       var clip=a.q('.r-clip').getBoundingClientRect(), wl=a.q('.r-wrap').getBoundingClientRect().left;
-      a.qa('.r-p').forEach(function(p){[].forEach.call(p.getClientRects(),function(r){ var x=(r.left-wl)%P.step; if(x+r.width>clip.width+3||r.bottom>clip.bottom+3) bad++; })});
+      a.qa('.r-p').forEach(function(p){[].forEach.call(p.getClientRects(),function(r){ var x=(r.left-wl+2)%P.step-2; if(x+r.width>clip.width+3||r.bottom>clip.bottom+3) bad++; })});
       if(P.i>=P.n-1&&a.w.AG.S.reader.ch>=4) break; await a.key('ArrowRight',a.d.body,70); }
     a.ok('끝까지 넘김 '+pages.length+'쪽',a.w.AG.S.reader.ch===4&&bad===0,{bad:bad,ch:a.w.AG.S.reader.ch});
     await wait(500); var pr=a.w.AG.S.progress.voice; a.ok('완독 처리',pr&&pr.finished===true,pr&&pr.percent);
@@ -64,3 +64,9 @@ TESTS.feat=async function(){
   a.i.remove();
 };
 TESTS.dark=async function(){ for(const z of ['390x844','1280x800','700x840']){ var a=await frame(z,'index.html#/home'); await wait(1300); a.w.AG.SET().uiTheme='dark'; a.w.AG.applyUiTheme(); for(const v of ['home','library','studio','settings','detail/cat','search']){ a.w.location.hash='#/'+v; await wait(400); a.audit('어둡게 '+v); } a.w.location.hash='#/library'; await wait(300); await a.tap('[data-lib="stats"]'); a.audit('어둡게 기록'); a.i.remove(); } };
+
+/* 눈으로 볼 화면 */
+TESTS.v1=async function(){ var a=await frame('390x844','index.html#/home'),b=await frame('390x844','index.html#/home'),c=await frame('390x844','index.html#/library'); await wait(1500); b.w.AG.SET().flow='page'; b.w.location.hash='#/read/doves/0'; await c.tap('[data-lib="stats"]'); await wait(600); await b.key('ArrowRight',b.d.body); await wait(500); };
+TESTS.v2=async function(){ var a=await frame('390x844','index.html#/read/voice/1'),b=await frame('390x844','index.html#/detail/cat'),c=await frame('390x844','index.html#/library'); await wait(1500); await a.tap('.r-p[data-p="2"]'); await a.tap('#selCard',900); await c.tap('[data-lib="quotes"]'); };
+TESTS.v3=async function(){ var a=await frame('1270x880','index.html#/'+(Q.get('h')||'home')); await wait(1500); if(Q.get('dk')){a.w.AG.SET().uiTheme='dark';a.w.AG.applyUiTheme();} if(Q.get('c')) await a.tap(Q.get('c')); };
+TESTS.v4=async function(){ var a=await frame('844x390','index.html#/home'),b=await frame('390x844','index.html#/studio'); await wait(1500); await b.tap('#fabNew'); };
