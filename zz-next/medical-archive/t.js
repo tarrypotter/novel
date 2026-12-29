@@ -39,6 +39,7 @@ TESTS.restore=async function(){
   a.w.location.hash='#/write/paper';await wait(500);await a.tap('[data-act="step"][data-i="2"]');await a.type('#f-link','https://doi.org/10.1056/NEJM199801153380307');await a.tap('[data-act="doi"]',3500);log('DOI',a.txt('#toast'),a.q('#f-title_orig').value,a.q('#f-authors').value,a.q('#f-journal').value,a.q('#f-year').value);
   a.w.location.hash='#/';await wait(300);a.i.remove();
 };
+TESTS.doi2=async function(){var a=await frame('390x844','index.html#/write/paper');await wait(900);a.w.console.warn=function(e){log('이유',String(e&&e.stack||e))};await a.tap('[data-act="step"][data-i="2"]');await a.type('#f-link','https://doi.org/10.1056/NEJM199801153380307');await a.tap('[data-act="doi"]',4000);log(a.txt('#toast'),a.q('#f-title_orig').value,'|',a.q('#f-authors').value,'|',a.q('#f-journal').value,'|',a.q('#f-year').value);a.w.location.hash='#/';await wait(300);await a.tap('.ov .danger');a.i.remove()};
 TESTS.doi=async function(){for(const u of ['https://api.crossref.org/works/10.1056/NEJM199801153380307','https://api.crossref.org/works/10.1056%2FNEJM199801153380307']){try{var r=await fetch(u);log(r.status,(await r.text()).slice(0,200))}catch(e){log('실패',String(e))}}};
 TESTS.sizes=async function(){
   for(const z of (Q.get('z')||'320x568,360x740,820x1180,1180x820,884x1104,844x390,1440x900').split(',')){var a=await frame(z,'index.html#/');await wait(900);

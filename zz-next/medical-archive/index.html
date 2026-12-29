@@ -1951,7 +1951,7 @@ function headerHTML(r,v,tab){
     return`<div class="hdr-in"><button type="button" class="ib" data-act="back" aria-label="뒤로가기">${ic('back')}</button><div class="hdr-title">${r.id?'글 수정':'새 글 쓰기'}</div><span class="sv" id="sv" role="status">변경 없음</span><button type="button" class="btn pri" data-act="save-ed">저장</button></div>`;
   }
   if(!['home','disease','notes','library','settings'].includes(r.view)){
-    return`<div class="hdr-in"><button type="button" class="ib" data-act="back" aria-label="뒤로가기">${ic('back')}</button><div class="hdr-title">${esc(v.title||'')}</div></div>`;
+    return`<div class="hdr-in"><button type="button" class="ib" data-act="back" aria-label="뒤로가기">${ic('back')}</button><div class="hdr-title"></div></div>`;
   }
   return`<div class="hdr-in">${brand}<span class="spacer"></span><button type="button" class="ib" data-act="search" aria-label="검색">${ic('search')}</button>${r.view==='settings'?'':`<button type="button" class="ib" data-act="go" data-h="#/settings" aria-label="설정">${ic('gear')}</button>`}</div>`;
 }
