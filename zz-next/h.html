@@ -9,14 +9,17 @@ function frame(s,u){return new Promise(function(r){var a=s.split('x'),i=document
   var w=i.contentWindow;w.addEventListener('error',function(e){log('오류 '+s+' '+e.message+' '+(e.lineno||''))});w.addEventListener('unhandledrejection',function(e){log('거절 '+s+' '+(e.reason&&e.reason.message||e.reason))});r(new T(i,s))};
   var b=(u||'index.html').split('#');i.src=b[0]+(b[0].indexOf('?')<0?'?':'&')+'v='+(Q.get('v')||Date.now())+(b[1]!=null?'#'+b[1]:'');document.getElementById('f').appendChild(i)})}
 function T(i,s){this.i=i;this.s=s;this.w=i.contentWindow}
+/* 화면 안쪽에서 누른 것처럼 (주소가 시험판 쪽으로 풀리지 않게) */
+
 T.prototype={get d(){return this.i.contentDocument},
+ run:function(f){return this.w.eval('(function(f){return new Promise(function(r){setTimeout(function(){r(f())},0)})})')(f)},
  q:function(x){return typeof x==='string'?this.d.querySelector(x):x},qa:function(x){return [].slice.call(this.d.querySelectorAll(x))},
  vis:function(e){e=this.q(e);if(!e)return false;var r=e.getBoundingClientRect(),c=this.w.getComputedStyle(e);return r.width>0&&r.height>0&&c.visibility!=='hidden'&&c.display!=='none'},
  byText:function(t,sel){return this.qa(sel||'button,a,[role=button],summary,label').filter(function(e){return e.textContent.replace(/\s+/g,' ').trim().indexOf(t)>=0&&this.vis(e)},this).sort(function(a,b){return a.textContent.length-b.textContent.length})[0]},
  tap:async function(x,ms){var e=typeof x==='string'&&x[0]==='='?this.byText(x.slice(1)):this.q(x);if(!e){log('못 찾음 '+this.s+' '+x);return}var r=e.getBoundingClientRect(),o={bubbles:true,cancelable:true,view:this.w,clientX:r.left+r.width/2,clientY:r.top+r.height/2};
-   ['pointerdown','mousedown','pointerup','mouseup'].forEach(function(n){var C=n[0]==='p'?this.w.PointerEvent:this.w.MouseEvent;e.dispatchEvent(new C(n,o))},this);e.focus&&e.focus();e.dispatchEvent(new this.w.MouseEvent('click',o));await wait(ms||350)},
+   var w=this.w;await this.run(function(){['pointerdown','mousedown','pointerup','mouseup'].forEach(function(n){var C=n[0]==='p'?w.PointerEvent:w.MouseEvent;e.dispatchEvent(new C(n,o))});e.focus&&e.focus();e.dispatchEvent(new w.MouseEvent('click',o))});await wait(ms||350)},
  type:async function(x,v,ms){var e=this.q(x);if(!e){log('못 찾음 '+x);return}e.focus();var p=e.tagName==='TEXTAREA'?this.w.HTMLTextAreaElement:e.tagName==='SELECT'?this.w.HTMLSelectElement:this.w.HTMLInputElement;Object.getOwnPropertyDescriptor(p.prototype,'value').set.call(e,v);e.dispatchEvent(new this.w.Event('input',{bubbles:true}));e.dispatchEvent(new this.w.Event('change',{bubbles:true}));await wait(ms||300)},
- key:async function(k,x,ms){(this.q(x)||this.d.activeElement||this.d.body).dispatchEvent(new this.w.KeyboardEvent('keydown',{key:k,bubbles:true,cancelable:true}));await wait(ms||300)},
+ key:async function(k,x,ms){var w=this.w,g=this.q(x)||this.d.activeElement||this.d.body;await this.run(function(){g.dispatchEvent(new w.KeyboardEvent('keydown',{key:k,bubbles:true,cancelable:true}))});await wait(ms||300)},
  txt:function(x){var e=this.q(x);return e?e.innerText.replace(/\s+/g,' ').trim():null},
  ok:function(n,v,x){log((v?'통과 ':'실패 ')+this.s+' '+n+(v&&x==null?'':' → '+JSON.stringify(x)))},
  audit:function(n){var d=this.d,w=this.w,W=d.documentElement.clientWidth,o={넘침:[],작은단추:[],작은글자:[],옅음:[],이름없음:[],확대:[]},self=this;
