@@ -36,6 +36,6 @@ T.prototype={get d(){return this.i.contentDocument},
 function idbAll(name){return new Promise(function(r){var q=indexedDB.open(name);q.onsuccess=function(){var db=q.result,o={},n=db.objectStoreNames.length;if(!n)return r(o);[].forEach.call(db.objectStoreNames,function(s){var g=db.transaction(s).objectStore(s).getAll();g.onsuccess=function(){o[s]=g.result;if(!--n){db.close();r(o)}}})}})}
 var TESTS={};
 </script><script id="ts"></script><script>
-(async function(){if(Q.get('v')&&!Q.get('nw')){document.title='기다림';for(var k=0;k<60;k++){var x=await fetch('v.txt?'+Math.random(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).catch(function(){return ''});if(x===Q.get('v'))break;await wait(3000)}}
+(async function(){await wait(2500);if(Q.get('v')&&!Q.get('nw')){document.title='기다림';for(var k=0;k<60;k++){var x=await fetch('v.txt?'+Math.random(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).catch(function(){return ''});if(x===Q.get('v'))break;await wait(3000)}}
 var s=document.createElement('script');s.src='t.js?v='+(Q.get('v')||Date.now());s.onload=s.onerror=async function(){try{if(Q.get('t')){for(const n of Q.get('t').split(',')){log('## '+n);await TESTS[n]()}}else{for(const z of (Q.get('s')||'390x844').split(','))await frame(z,Q.get('u')||'index.html')}}catch(e){log('멈춤 '+e.message+' '+(e.stack||'').split('\n')[1])}log("모두마침");document.title='끝'};document.body.appendChild(s)})();
 </script></body></html>

@@ -25,7 +25,7 @@ TESTS.keep=async function(){
   ['marks','bookmarks','shelf','ratings','works'].forEach(function(s){a.ok('저장 같음 '+s,JSON.stringify(before[s])===JSON.stringify(after[s]))}); a.i.remove();
 };
 TESTS.page=async function(){
-  for(const z of ['390x844','320x568','820x1180','884x1104','1180x820','1440x900','844x390']){
+  for(const z of Q.get('z')?Q.get('z').split(','):['390x844','320x568','820x1180','884x1104','1180x820','1440x900','844x390']){
     var a=await frame(z,'index.html#/home'); await wait(1300); a.w.AG.SET().flow='page'; a.w.AG.SET().chrome=false; a.w.AG.saveSettings();
     a.w.location.hash='#/read/voice/0'; await wait(900);
     var R=a.w.AG.reader, seen={}, pages=[], g=0, bad=0;
