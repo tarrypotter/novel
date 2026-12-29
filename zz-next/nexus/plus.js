@@ -11,7 +11,7 @@
   const gap = (a, b) => Math.round((day(b) - day(a)) / 864e5), monday = (s) => add(s, -((day(s).getDay() + 6) % 7));
   const loc = (s) => s ? iso(new Date(s)) : '';
   const hm = (m) => m < 1 ? '0분' : m < 60 ? Math.round(m) + '분' : Math.floor(m / 60) + '시간' + (Math.round(m % 60) ? ' ' + Math.round(m % 60) + '분' : '');
-  const md = (s) => { const d = day(s); return (d.getFullYear() === new Date().getFullYear() ? '' : d.getFullYear() + '년 ') + `${d.getMonth() + 1}월 ${d.getDate()}일`; };
+  const md = (s) => { const d = day(s); return (d.getFullYear() === new Date().getFullYear() || Math.abs(gap(today(), s)) < 150 ? '' : d.getFullYear() + '년 ') + `${d.getMonth() + 1}월 ${d.getDate()}일`; };
   const rel = (s) => { const n = gap(today(), s); return n === 0 ? '오늘' : n === 1 ? '내일' : n === -1 ? '어제' : n < 0 ? -n + '일 지남' : n < 7 ? `${WD[day(s).getDay()]}요일` : md(s); };
   const T = (id) => data.tasks.find((t) => t.id === id), PJ = (id) => data.projects.find((p) => p.id === id), M = (id) => data.members.find((m) => m.id === id);
   const live = () => { const s = new Set(data.projects.filter((p) => p.status !== 'completed').map((p) => p.id)); return data.tasks.filter((t) => s.has(t.projectId)); };

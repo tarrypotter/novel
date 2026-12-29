@@ -1,4 +1,5 @@
 /* NEXUS 7 */
+body:not(.dark){--sub:#5d6982;--warn:#94590f}body.dark{--sub:#adb8cd}
 html{scroll-behavior:auto}body{word-break:keep-all;overflow-wrap:anywhere}
 .gi{flex:none}[hidden]{display:none!important}
 .panel{box-shadow:none;border-radius:18px}.panel h3{margin:0;font-size:16px}
