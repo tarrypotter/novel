@@ -1,5 +1,5 @@
 /* NEXUS service worker — local data stays local, shell is cached offline */
-const CACHE = 'nexus-v6';
+const CACHE = 'nexus-v7.0.0';
 const ASSETS = [
   './',
   './index.html',
@@ -9,6 +9,8 @@ const ASSETS = [
   './apple-touch-icon.png',
   './favicon-32.png',
   './ux.css',
+  './plus.css',
+  './plus.js',
   './ux.js'
 ];
 
@@ -23,7 +25,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('nexus-') && k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });

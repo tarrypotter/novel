@@ -17,16 +17,16 @@
 
   function navItems() {
     return [
-      { ic: '⌂', label: '오늘의 업무', meta: '이동', run: function () { navigate('home'); } },
-      { ic: '▦', label: '프로젝트 관리', meta: '이동', run: function () { navigate('projects'); } },
-      { ic: '☷', label: '프로젝트 업무', meta: '이동', run: function () { navigate('work'); } },
-      { ic: '▤', label: '전체 진행 분석', meta: '이동', run: function () { navigate('report'); } },
-      { ic: '♧', label: '직원 관리', meta: '이동', run: function () { navigate('people'); } },
-      { ic: '＋', label: '새 프로젝트 시작', meta: '만들기', run: function () { editProject(); } },
-      { ic: '✎', label: '새 업무 만들기', meta: '만들기', run: function () { editTask(''); } },
-      { ic: '👤', label: '보조 직원 추가', meta: '만들기', run: function () { editMember(''); } },
-      { ic: '◐', label: '테마 전환', meta: '설정', run: function () { toggleTheme(); } },
-      { ic: '⚙', label: '설정 · 백업', meta: '이동', run: function () { navigate('more'); } }
+      { ic: '<svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V20h-5v-5H9v5H4z"/></svg>', label: '오늘', meta: '이동', run: function () { navigate('home'); } },
+      { ic: '<svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h6l2 2.5h9v9h-17z"/></svg>', label: '프로젝트', meta: '이동', run: function () { navigate('projects'); } },
+      { ic: '<svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5h11M9 12h11M9 17.5h11M4 6.5h.01M4 12h.01M4 17.5h.01"/></svg>', label: '업무', meta: '이동', run: function () { navigate('work'); } },
+      { ic: '<svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-11"/></svg>', label: '분석', meta: '이동', run: function () { navigate('report'); } },
+      { ic: '<svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M2.5 20c.5-4 3-6 6.5-6s6 2 6.5 6M17 14.5c2.400.5 3.800 2.500 4.200 5.500"/></svg>', label: '직원', meta: '이동', run: function () { navigate('people'); } },
+      { ic: '<svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>', label: '새 프로젝트', meta: '만들기', run: function () { editProject(); } },
+      { ic: '<svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19h3L19 8l-3-3L5 16z"/></svg>', label: '새 업무', meta: '만들기', run: function () { editTask(''); } },
+      { ic: '<svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7M5 20c.5-4 3-6 7-6s6.500 2 7 6"/></svg>', label: '보조 직원 추가', meta: '만들기', run: function () { editMember(''); } },
+      { ic: '<svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16M12 4v16"/></svg>', label: '테마 전환', meta: '설정', run: function () { toggleTheme(); } },
+      { ic: '<svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4"/></svg>', label: '설정과 백업', meta: '이동', run: function () { navigate('more'); } }
     ];
   }
 
@@ -40,7 +40,7 @@
       var ps = (data.projects || []).filter(function (p) { return !ql || (p.name || '').toLowerCase().indexOf(ql) >= 0; }).slice(0, 6);
       if (ps.length) groups.push({
         title: '프로젝트', rows: ps.map(function (p) {
-          return { ic: '▦', label: p.name, meta: p.status === 'completed' ? '완료' : '진행', run: function () { homeSelectProject(p.id, 'work'); } };
+          return { ic: '<svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h6l2 2.5h9v9h-17z"/></svg>', label: p.name, meta: p.status === 'completed' ? '완료' : '진행', run: function () { homeSelectProject(p.id, 'work'); } };
         })
       });
       var ts = (data.tasks || []).filter(function (t) { return !ql || (t.title || '').toLowerCase().indexOf(ql) >= 0; })
@@ -48,13 +48,13 @@
       if (ts.length) groups.push({
         title: '업무', rows: ts.map(function (t) {
           var p = (data.projects || []).filter(function (x) { return x.id === t.projectId; })[0];
-          return { ic: '☷', label: t.title, meta: (p ? p.name + ' · ' : '') + (t.due || '기한 없음'), run: function () { pref.activeId = t.projectId; persist(); editTask(t.id); } };
+          return { ic: '<svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5h11M9 12h11M9 17.5h11M4 6.5h.01M4 12h.01M4 17.5h.01"/></svg>', label: t.title, meta: (p ? p.name + ' · ' : '') + (t.due || '기한 없음'), run: function () { pref.activeId = t.projectId; persist(); editTask(t.id); } };
         })
       });
       var ms = (data.members || []).filter(function (m) { return !ql || (m.name || '').toLowerCase().indexOf(ql) >= 0; }).slice(0, 5);
       if (ms.length) groups.push({
         title: '직원', rows: ms.map(function (m) {
-          return { ic: '♧', label: m.name, meta: m.role || '직원', run: function () { editMember(m.id); } };
+          return { ic: '<svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M2.5 20c.5-4 3-6 6.5-6s6 2 6.5 6M17 14.5c2.400.5 3.800 2.500 4.200 5.500"/></svg>', label: m.name, meta: m.role || '직원', run: function () { editMember(m.id); } };
         })
       });
     }
@@ -73,8 +73,8 @@
     });
     list.innerHTML = html;
   }
-  function open() { wrap.classList.add('on'); input.value = ''; sel = 0; build(''); setTimeout(function () { input.focus(); }, 30); }
-  function close() { wrap.classList.remove('on'); }
+  function open() { if (!(history.state && history.state.pal)) history.pushState(Object.assign({}, history.state || {}, { pal: 1 }), ''); wrap.classList.add('on'); input.value = ''; sel = 0; build(''); setTimeout(function () { input.focus(); }, 30); }
+  function close() { wrap.classList.remove('on'); setTimeout(function () { if (history.state && history.state.pal && !wrap.classList.contains('on')) history.back(); }, 0); }
   function run(i) {
     var it = items[i];
     if (!it) return;
@@ -131,7 +131,7 @@
         navigator.serviceWorker.register('./sw.js').then(function (reg) {
           function watch(w) {
             w.addEventListener('statechange', function () {
-              if (w.state === 'installed' && navigator.serviceWorker.controller && typeof toast === 'function') toast('새 버전이 준비됐어요. 새로고침하면 적용됩니다.');
+              if (w.state === 'installed' && navigator.serviceWorker.controller && typeof toast === 'function') toast('새 버전이 있어요. 다시 열면 바뀌어요');
             });
           }
           if (reg.installing) watch(reg.installing);
@@ -146,7 +146,7 @@
       if (btn) return;
       btn = document.createElement('button');
       btn.className = 'ux-install';
-      btn.innerHTML = '⬇ 앱으로 설치';
+      btn.innerHTML = '앱으로 설치';
       btn.addEventListener('click', function () {
         if (!deferred) return;
         deferred.prompt();
