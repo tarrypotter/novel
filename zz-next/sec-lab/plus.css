@@ -73,3 +73,10 @@ details.rulesd summary{cursor:pointer;font-weight:700;font-size:18px;min-height:
 @media(min-width:601px) and (max-width:900px){.next{grid-template-columns:repeat(2,minmax(0,1fr))}.shelf{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;padding:14px}.shelf .book{padding:10px 8px 10px 14px}.shelf .book small{display:none}.shelf .book b{font-size:15px}}
 @media(max-height:500px) and (orientation:landscape){.hero{padding:20px 0}.tabbar a,.tabbar button{min-height:44px;flex-direction:row;gap:6px}.top .wrap{min-height:52px}.reader{height:calc(100dvh - 53px)}.rbar{min-height:48px;padding:2px 12px}.rnav{padding:4px 16px calc(4px + var(--safe-bottom))}.rnav button{min-height:44px}.page{padding:8px 12px}}
 @media(min-width:1000px) and (min-height:620px){.reader:not(.list) .sheet{max-width:820px}}
+body:has([data-view].on:not([data-view=home])) footer{display:none}
+main{padding-bottom:40px}@media(max-width:900px){body:has([data-view].on:not([data-view=home])) main{padding-bottom:calc(110px + var(--safe-bottom,0px))}}body.reading main{padding-bottom:0!important}
+.book b{word-break:keep-all}
+.btn.pri,.pbtn,.rnav button.pri{background:var(--accw);border-color:var(--accw)}
+:root[data-theme=dark] .tabbar .on,:root[data-theme=dark] .fixc span{color:#f0605b}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tabbar .on,:root:not([data-theme=light]) .fixc span{color:#f0605b}}
+.nt a,.nt button{min-height:40px}
+#vTools .scroll,#vGlossary .scroll{overflow-x:auto;scrollbar-width:none}#vTools .scroll::-webkit-scrollbar{display:none}
