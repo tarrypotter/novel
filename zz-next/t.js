@@ -30,8 +30,8 @@ TESTS.page=async function(){
     a.w.location.hash='#/read/voice/0'; await wait(900);
     var R=a.w.AG.reader, seen={}, pages=[], g=0, bad=0;
     while(g++<80){ var P=R.page(), key=a.w.AG.S.reader.ch+':'+P.i; if(seen[key])break; seen[key]=1; pages.push(key);
-      var clip=a.q('.r-clip').getBoundingClientRect(); 
-      a.qa('.r-p').forEach(function(p){[].forEach.call(p.getClientRects(),function(r){ if(r.left>=clip.left-2&&r.left<clip.right-2&&(r.right>clip.right+3||r.bottom>clip.bottom+3)) bad++; })});
+      var clip=a.q('.r-clip').getBoundingClientRect(), wl=a.q('.r-wrap').getBoundingClientRect().left;
+      a.qa('.r-p').forEach(function(p){[].forEach.call(p.getClientRects(),function(r){ var x=(r.left-wl)%P.step; if(x+r.width>clip.width+3||r.bottom>clip.bottom+3) bad++; })});
       if(P.i>=P.n-1&&a.w.AG.S.reader.ch>=4) break; await a.key('ArrowRight',a.d.body,70); }
     a.ok('끝까지 넘김 '+pages.length+'쪽',a.w.AG.S.reader.ch===4&&bad===0,{bad:bad,ch:a.w.AG.S.reader.ch});
     await wait(500); var pr=a.w.AG.S.progress.voice; a.ok('완독 처리',pr&&pr.finished===true,pr&&pr.percent);

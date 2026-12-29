@@ -2633,8 +2633,14 @@ function turn(d){
   if(!pageMode()){ var b=$('#rBody'); b.scrollBy({top:d*(b.clientHeight-150),behavior:'smooth'}); return; }
   clearSel();
   if(PG.i+d<0){ if(S.reader.ch>0) goCh(S.reader.ch-1,'end'); else setPage(0,true); return; }
-  if(PG.i+d>PG.n-1){ if(S.reader.ch<S.reader.work.chapters.length-1) goCh(S.reader.ch+1); else setPage(PG.n-1,true); return; }
+  if(PG.i+d>PG.n-1){ if(S.reader.ch<S.reader.work.chapters.length-1) goCh(S.reader.ch+1); else { setPage(PG.n-1,true); finish(); } return; }
   setPage(PG.i+d,true); moved();
+}
+function finish(){
+  var w=S.reader.work, rec=S.progress[w.id]||{workId:w.id}; if(rec.finished) return;
+  rec.percent=100; rec.finished=true; rec.finishedAt=Date.now(); rec.updatedAt=Date.now(); rec.chapterIndex=w.chapters.length-1; rec.ratio=1;
+  S.progress[w.id]=rec; DB.put('progress',rec); AG.refreshBadges && AG.refreshBadges();
+  var b=$('[data-finish]',$('#rBody')); if(b) b.remove(); toast('완독했습니다');
 }
 function moved(){ clearTimeout(R.scrollT); updateProgressUI(); R.scrollT=setTimeout(function(){ saveProgress(); },420); }
 /* 지금 보이는 첫 문단과 그 안에서의 자리 */
@@ -3144,12 +3150,7 @@ function bind(){
     }
     if(e.target.closest('[data-next]')){ goCh(S.reader.ch+1); return; }
     if(e.target.closest('[data-finish]')){
-      var w=S.reader.work, rec=S.progress[w.id]||{workId:w.id};
-      rec.percent=100; rec.finished=true; rec.finishedAt=Date.now(); rec.updatedAt=Date.now();
-      rec.chapterIndex=w.chapters.length-1; rec.ratio=1;
-      S.progress[w.id]=rec; DB.put('progress',rec);
-      AG.refreshBadges && AG.refreshBadges();
-      toast('완독으로 표시했습니다');
+      finish();
       return;
     }
     if(e.target.closest('[data-open2]')){ AG.views.go('detail',e.target.closest('[data-open2]').getAttribute('data-open2')); return; }
