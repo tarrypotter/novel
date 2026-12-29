@@ -825,6 +825,8 @@ body.noNav #qz .btns .btn{flex:1}
 @media(max-height:480px) and (max-width:879px){.nav{padding-top:2px;padding-bottom:calc(2px + var(--sab))}.nav a{min-height:44px;flex-direction:row;gap:6px}:root{--nav-h:calc(50px + env(safe-area-inset-bottom));--hh:calc(50px + env(safe-area-inset-top))}.hdr-in{height:48px}}
 @media(max-height:560px) and (min-width:880px){.nav{gap:2px;padding-top:10px;overflow:auto}.nav a{min-height:44px}}
 .ixbar,.toc{top:var(--hh)}
+@media(max-width:360px){.ixbar{margin-left:-12px;margin-right:-12px;padding:4px 12px}}
+.f label small{font-size:12.5px}.info dd a{display:inline-flex;align-items:center;min-height:32px;overflow-wrap:anywhere}
 @media(max-width:340px){.tools4{gap:8px}.t4{padding:12px 10px}.t4 b{font-size:13.5px}.pick button{padding:0 6px;font-size:13px}.pick .sw{width:34px}}
 @media print{body{background:#fff;color:#000}.fab,.toolrow,.memo textarea,.d-side .sec-t,.d-side .rows,.toast,.tts,.pick,.memo .hint,#alert{display:none!important}main{padding:0;max-width:none}#app,.detail{display:block!important}.sec,.pair .k,.pair .o{border:0;padding:0 0 8px;break-inside:avoid;background:none}.pmemo{display:block!important;white-space:pre-wrap}.memo{border:0;box-shadow:none;padding:0}}
 .pmemo{display:none}
@@ -2481,7 +2483,7 @@ async function doiFill(){
     const v={title_orig:String((x.title||[])[0]||'').replace(/<[^>]+>/g,''),authors:au.length>6?au.slice(0,6).join(', ')+' 외':au.join(', '),year:y?String(y):'',journal:J?J+(x.volume?` ${x.volume}${x.issue?`(${x.issue})`:''}${x.page?`:${x.page}`:''}`:''):'',link:'https://doi.org/'+doi};
     let n=0;Object.keys(v).forEach(k=>{const i=$('#f-'+k);if(i&&v[k]&&(!i.value.trim()||k==='link')){if(i.value!==v[k]&&k!=='link')n++;i.value=v[k];edInput(i)}});
     toast(n?`빈칸 ${n}개를 채웠어요.`:'이미 채워져 있어요.');
-  }catch(e){toast(navigator.onLine===false?'인터넷에 연결되어 있지 않아요.':'그 DOI의 정보를 찾지 못했어요.',{err:true})}
+  }catch(e){console.warn(e);toast(e instanceof TypeError?'연결하지 못했어요. 인터넷을 확인하세요.':'그 DOI의 정보를 찾지 못했어요.',{err:true})}
   b.disabled=false;b.textContent='DOI로 나머지 채우기';
 }
 

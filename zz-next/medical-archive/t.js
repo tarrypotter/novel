@@ -39,6 +39,7 @@ TESTS.restore=async function(){
   a.w.location.hash='#/write/paper';await wait(500);await a.tap('[data-act="step"][data-i="2"]');await a.type('#f-link','https://doi.org/10.1056/NEJM199801153380307');await a.tap('[data-act="doi"]',3500);log('DOI',a.txt('#toast'),a.q('#f-title_orig').value,a.q('#f-authors').value,a.q('#f-journal').value,a.q('#f-year').value);
   a.w.location.hash='#/';await wait(300);a.i.remove();
 };
+TESTS.doi=async function(){for(const u of ['https://api.crossref.org/works/10.1056/NEJM199801153380307','https://api.crossref.org/works/10.1056%2FNEJM199801153380307']){try{var r=await fetch(u);log(r.status,(await r.text()).slice(0,200))}catch(e){log('실패',String(e))}}};
 TESTS.sizes=async function(){
   for(const z of (Q.get('z')||'320x568,360x740,820x1180,1180x820,884x1104,844x390,1440x900').split(',')){var a=await frame(z,'index.html#/');await wait(900);
     for(const v of ['','disease','post/dz-dka','post/stress-mcewen-1998','library','symptom','study','compare','settings','write/paper']){a.w.location.hash='#/'+v;await wait(260);a.audit(v||'홈')}a.i.remove()}
