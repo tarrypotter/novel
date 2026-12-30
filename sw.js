@@ -1,5 +1,5 @@
 /* ABYSSAL GRIMOIRE — offline cache */
-const CACHE = 'abyssal-grimoire-v5';
+const CACHE = 'abyssal-grimoire-v6';
 /* 처음 설치할 때 함께 받아 두어, 바로 인터넷 없이 열려도 모양과 창이 살아 있게 한다 */
 const CDN = [
   'https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css',
